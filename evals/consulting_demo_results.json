@@ -1,0 +1,104 @@
+{
+  "judge_calibration": {
+    "uncalibrated": {
+      "judge_name": "uncalibrated_prompt_judge",
+      "n_items": 40,
+      "raw_agreement": 0.85,
+      "cohens_kappa": 0.5,
+      "leniency_bias_pp": 15.0,
+      "calibrated_pass": false,
+      "reason": "REJECTED judge: kappa=0.500 (need >= 0.75) or leniency bias=+15.0 pp (limit +/-5.0 pp)."
+    },
+    "calibrated": {
+      "judge_name": "rubric_calibrated_judge",
+      "n_items": 40,
+      "raw_agreement": 0.95,
+      "cohens_kappa": 0.8667,
+      "leniency_bias_pp": 0.0,
+      "calibrated_pass": true,
+      "reason": "Calibrated (kappa=0.867 >= 0.75, bias=+0.0 pp)."
+    }
+  },
+  "release_gates": {
+    "strong_candidate": {
+      "approved": true,
+      "baseline_pass_rate": 0.8333,
+      "candidate_pass_rate": 0.9333,
+      "delta_pp": 10.0,
+      "bootstrap_ci95_pp": [
+        3.33,
+        18.33
+      ],
+      "mcnemar_exact_p": 0.03125,
+      "candidate_p95_ms": 390.0,
+      "candidate_cost_per_1k_usd": 1.4,
+      "failed_gates": []
+    },
+    "regressed_candidate": {
+      "approved": false,
+      "baseline_pass_rate": 0.8333,
+      "candidate_pass_rate": 0.7833,
+      "delta_pp": -5.0,
+      "bootstrap_ci95_pp": [
+        -11.67,
+        0.0
+      ],
+      "mcnemar_exact_p": 0.25,
+      "candidate_p95_ms": 305.0,
+      "candidate_cost_per_1k_usd": 0.9,
+      "failed_gates": [
+        "HARD_GATE: 2 critical failure(s) > limit 0.",
+        "HARD_GATE: schema validity 98.3% < 99.0%.",
+        "QUALITY_GATE: pass rate 78.3% < floor 85.0%.",
+        "REGRESSION_GATE: dropped -5.00 pp vs baseline (limit -1.0 pp, p=0.2500)."
+      ]
+    }
+  },
+  "build_vs_buy_economics": [
+    {
+      "monthly_requests": 10000,
+      "cheapest_option": "midtier_api_rag",
+      "monthly_costs_usd": {
+        "frontier_api": 88.5,
+        "midtier_api_rag": 10.4,
+        "finetuned_8b_selfhosted": 950.0
+      }
+    },
+    {
+      "monthly_requests": 50000,
+      "cheapest_option": "midtier_api_rag",
+      "monthly_costs_usd": {
+        "frontier_api": 442.5,
+        "midtier_api_rag": 52.0,
+        "finetuned_8b_selfhosted": 950.0
+      }
+    },
+    {
+      "monthly_requests": 250000,
+      "cheapest_option": "midtier_api_rag",
+      "monthly_costs_usd": {
+        "frontier_api": 2212.5,
+        "midtier_api_rag": 260.0,
+        "finetuned_8b_selfhosted": 950.0
+      }
+    },
+    {
+      "monthly_requests": 1000000,
+      "cheapest_option": "finetuned_8b_selfhosted",
+      "monthly_costs_usd": {
+        "frontier_api": 8850.0,
+        "midtier_api_rag": 1040.0,
+        "finetuned_8b_selfhosted": 950.0
+      }
+    },
+    {
+      "monthly_requests": 5000000,
+      "cheapest_option": "finetuned_8b_selfhosted",
+      "monthly_costs_usd": {
+        "frontier_api": 44250.0,
+        "midtier_api_rag": 5200.0,
+        "finetuned_8b_selfhosted": 950.0
+      }
+    }
+  ]
+}
